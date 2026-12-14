@@ -48,7 +48,7 @@
           "subdir": "gen/grafonnet-latest"
         }
       },
-      "version": "41e6bfcbe4ef1054298ffff8664f1354c897dd2d",
+      "version": "9a6e66996469878e12275a44edc13418eb745320",
       "sum": "djejYCGNdtWsAd39+cHU1QNBIUKePhUyY4QNZt7XO4o="
     },
     {
@@ -58,7 +58,7 @@
           "subdir": "gen/grafonnet-v10.0.0"
         }
       },
-      "version": "41e6bfcbe4ef1054298ffff8664f1354c897dd2d",
+      "version": "9a6e66996469878e12275a44edc13418eb745320",
       "sum": "xdcrJPJlpkq4+5LpGwN4tPAuheNNLXZjE6tDcyvFjr0="
     },
     {
@@ -68,7 +68,7 @@
           "subdir": "gen/grafonnet-v13.0.0"
         }
       },
-      "version": "41e6bfcbe4ef1054298ffff8664f1354c897dd2d",
+      "version": "9a6e66996469878e12275a44edc13418eb745320",
       "sum": "hZfIVja9O6czp3Pg8fzqmN891FLz8nPvy2IJND5qlGw="
     },
     {
@@ -78,7 +78,7 @@
           "subdir": "grafana-builder"
         }
       },
-      "version": "74c55e5f503a1f84eb939f7c421e366d04f25961",
+      "version": "84c64a7195f7f9ea617dd2dd8dd98efed816fd08",
       "sum": "FqEJAICz9T90PMJLW8i4HXazyWQPNzi68A8UauXa7GQ="
     },
     {
@@ -88,7 +88,7 @@
           "subdir": "mixin-utils"
         }
       },
-      "version": "74c55e5f503a1f84eb939f7c421e366d04f25961",
+      "version": "84c64a7195f7f9ea617dd2dd8dd98efed816fd08",
       "sum": "pdZBifAdc1FjwhKRZIpSF/Hi2C9P9nsExGJxgxNHGRk="
     },
     {
@@ -148,8 +148,8 @@
           "subdir": "jsonnet"
         }
       },
-      "version": "31e337e063afa4a01f3a3a84f4468dece0fdf459",
-      "sum": "VOl6RTdQ4+TYfLWxulVADD3tBKEEZwD6QvqGPMV+HlE=",
+      "version": "6a1228f22963c763d5f59c902869260804afb6f3",
+      "sum": "ifkErE0+w5icCxKlH8CvmAcqAUTqlVaUbOlHB0t6wVk=",
       "name": "community-mixins"
     },
     {
@@ -159,8 +159,8 @@
           "subdir": "jsonnet"
         }
       },
-      "version": "a4631c4695830782f323a0bf050d80dc08f06834",
-      "sum": "vCibXqT99tZld9IcWwEizlNry6VDTYJ4QGFvUAIFdVo=",
+      "version": "280b8a3ac04b7a853f60150a7667937207945bc2",
+      "sum": "AgdZqlnLA0lrZlTNKklYp3Lvbs1da0Vv9tD58JabRfU=",
       "name": "perses-operator"
     },
     {
@@ -170,8 +170,8 @@
           "subdir": "jsonnet/mixin"
         }
       },
-      "version": "59bcbfd38c2d2ae7421a1425e0b3f46d17e5f245",
-      "sum": "gi+knjdxs2T715iIQIntrimbHRgHnpM8IFBJDD1gYfs=",
+      "version": "e7d8a5a26c2abad999bd119967445507ac3172b2",
+      "sum": "e+s8sz/+S+xs0HZf5mqHtcxfNls3ZUhVtIHSnbmM65I=",
       "name": "prometheus-operator-mixin"
     },
     {
@@ -181,8 +181,8 @@
           "subdir": "jsonnet/prometheus-operator"
         }
       },
-      "version": "59bcbfd38c2d2ae7421a1425e0b3f46d17e5f245",
-      "sum": "y5K8OVfJ/ad9D1RU3NqpjBykUQPHITjoeyTVr5tAC4s="
+      "version": "e7d8a5a26c2abad999bd119967445507ac3172b2",
+      "sum": "oDQKvhsoqEBjRuGHT10mV06H2Lj92kxQTJLayPJkGgM="
     },
     {
       "source": {

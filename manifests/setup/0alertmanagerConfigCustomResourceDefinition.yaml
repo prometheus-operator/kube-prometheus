@@ -2,8 +2,8 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.22.0
-    operator.prometheus.io/version: 0.94.1
+    controller-gen.kubebuilder.io/version: v0.23.0
+    operator.prometheus.io/version: 0.96.0
   name: alertmanagerconfigs.monitoring.coreos.com
 spec:
   group: monitoring.coreos.com
@@ -1261,6 +1261,10 @@ spec:
                       description: |-
                         msteamsConfigs defines the list of MSTeams configurations.
                         It requires Alertmanager >= 0.26.0.
+                        Deprecated: Microsoft is deprecating the creation and usage
+                        of Microsoft 365 connectors via Microsoft Teams.
+                        Consider migrating to Flow-based MSTeamsV2.
+                        https://devblogs.microsoft.com/microsoft365dev/retirement-of-office-365-connectors-within-microsoft-teams/
                       items:
                         description: |-
                           MSTeamsConfig configures notifications via Microsoft Teams.
@@ -5836,6 +5840,14 @@ spec:
                               linkNames defines whether to enable automatic linking of usernames and channels.
                               When true, @username and #channel references become clickable links.
                             type: boolean
+                          messageText:
+                            description: |-
+                              messageText is a top-level message text, shown above the attachment
+                              and used in desktop and push notifications.
+                              If unset, notifications show only a generic placeholder.
+                              It requires Alertmanager >= v0.35.0.
+                            minLength: 1
+                            type: string
                           sendResolved:
                             description: sendResolved defines whether or not to notify about resolved alerts.
                             type: boolean
@@ -6775,6 +6787,13 @@ spec:
                             minItems: 1
                             type: array
                             x-kubernetes-list-type: atomic
+                          postUpdatesToThread:
+                            description: |-
+                              postUpdatesToThread posts subsequent notifications of an alert group as
+                              replies in the thread of the initial message instead of new channel messages.
+                              Please note that Webhook URLs do not support threads.
+                              It requires Alertmanager >= v0.35.0.
+                            type: boolean
                           pretext:
                             description: pretext defines optional text that appears above the message attachment block.
                             minLength: 1
@@ -7572,6 +7591,15 @@ spec:
                                 - key
                                 type: object
                                 x-kubernetes-map-type: atomic
+                              serviceName:
+                                description: |-
+                                  serviceName defines the name of the AWS service to sign requests for.
+                                  If not specified, the default value is `aps` for Amazon Managed Service
+                                  for Prometheus (AMP) or `s3` for S3-compatible remote write.
+                                  It requires Prometheus >= v3.5.0 or Thanos >= v0.40.0.
+                                  It is currently not supported by Alertmanager.
+                                minLength: 1
+                                type: string
                               useFIPSSTSEndpoint:
                                 description: |-
                                   useFIPSSTSEndpoint defines the FIPS mode for the AWS STS endpoint.
@@ -8323,7 +8351,7 @@ spec:
                             description: |-
                               messageThreadID defines the Telegram Group Topic ID for threaded messages.
                               This allows sending messages to specific topics within Telegram groups.
-                              It requires Alertmanager >= 0.26.0.
+                              It requires Alertmanager >= 0.28.0.
                             format: int64
                             type: integer
                           parseMode:
@@ -9762,6 +9790,9 @@ spec:
                         required:
                         - roomID
                         type: object
+                        x-kubernetes-validations:
+                        - message: httpConfig.authorization or httpConfig.bearerTokenSecret is required
+                          rule: has(self.httpConfig) && (has(self.httpConfig.authorization) || has(self.httpConfig.bearerTokenSecret))
                       type: array
                       x-kubernetes-list-type: atomic
                     webhookConfigs:
@@ -11259,6 +11290,35 @@ spec:
                     minLength: 1
                     pattern: ^(0|(([0-9]+)y)?(([0-9]+)w)?(([0-9]+)d)?(([0-9]+)h)?(([0-9]+)m)?(([0-9]+)s)?(([0-9]+)ms)?)$
                     type: string
+                  labels:
+                    description: |-
+                      labels defines the list of labels that will be attached to the alerts matching this route.
+                      They can be inherited by child routes and can be overridden by child routes.
+                      The values support template expressions.
+
+                      It requires Alertmanager >= 0.34.0.
+                    items:
+                      description: KeyValue defines a (key, value) tuple.
+                      properties:
+                        key:
+                          description: |-
+                            key defines the key of the tuple.
+                            This is the identifier or name part of the key-value pair.
+                          minLength: 1
+                          type: string
+                        value:
+                          description: |-
+                            value defines the value of the tuple.
+                            This is the data or content associated with the key.
+                          type: string
+                      required:
+                      - key
+                      - value
+                      type: object
+                    type: array
+                    x-kubernetes-list-map-keys:
+                    - key
+                    x-kubernetes-list-type: map
                   matchers:
                     description: |-
                       matchers defines the list of matchers that the alert's labels should match. For the first
