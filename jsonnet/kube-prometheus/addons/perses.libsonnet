@@ -56,7 +56,7 @@
     globalDatasourceName:: 'prometheus-datasource',
     // Rewire community-mixins job selectors to match kube-prometheus kubernetesControlPlane mixin.
     cadvisorJobSelector:: 'job="kubelet", metrics_path="/metrics/cadvisor"',
-    kubeApiserverJobSelector:: 'job="apiserver"',
+    kubeApiserverJobSelector:: 'job="apiserver", metrics_path="/metrics"',
     commonLabels:: {
       'app.kubernetes.io/name': defaults.name,
       'app.kubernetes.io/version': defaults.version,

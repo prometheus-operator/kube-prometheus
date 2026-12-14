@@ -17,9 +17,9 @@ local defaults = {
       kubeletSelector: 'job="kubelet", metrics_path="/metrics"',
       kubeStateMetricsSelector: 'job="kube-state-metrics"',
       nodeExporterSelector: 'job="node-exporter"',
-      kubeSchedulerSelector: 'job="kube-scheduler"',
-      kubeControllerManagerSelector: 'job="kube-controller-manager"',
-      kubeApiserverSelector: 'job="apiserver"',
+      kubeSchedulerSelector: 'job="kube-scheduler", metrics_path="/metrics"',
+      kubeControllerManagerSelector: 'job="kube-controller-manager", metrics_path="/metrics"',
+      kubeApiserverSelector: 'job="apiserver", metrics_path="/metrics"',
       podLabel: 'pod',
       runbookURLPattern: 'https://runbooks.prometheus-operator.dev/runbooks/kubernetes/%s',
       diskDeviceSelector: 'device=~"(/dev/)?(mmcblk.p.+|nvme.+|rbd.+|sd.+|vd.+|xvd.+|dm-.+|md.+|dasd.+)"',
@@ -79,6 +79,11 @@ function(params) {
           scheme: 'https',
           bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           tlsConfig: { insecureSkipVerify: true },
+          relabelings: [{
+            action: 'replace',
+            sourceLabels: ['__metrics_path__'],
+            targetLabel: 'metrics_path',
+          }],
         },
         {
           port: 'https-metrics',
@@ -87,6 +92,11 @@ function(params) {
           path: '/metrics/slis',
           bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           tlsConfig: { insecureSkipVerify: true },
+          relabelings: [{
+            action: 'replace',
+            sourceLabels: ['__metrics_path__'],
+            targetLabel: 'metrics_path',
+          }],
           metricRelabelings: [
             {
               sourceLabels: ['__name__'],
@@ -243,6 +253,11 @@ function(params) {
           tlsConfig: {
             insecureSkipVerify: true,
           },
+          relabelings: [{
+            action: 'replace',
+            sourceLabels: ['__metrics_path__'],
+            targetLabel: 'metrics_path',
+          }],
           metricRelabelings: relabelings + [
             {
               sourceLabels: ['__name__'],
@@ -260,6 +275,11 @@ function(params) {
           tlsConfig: {
             insecureSkipVerify: true,
           },
+          relabelings: [{
+            action: 'replace',
+            sourceLabels: ['__metrics_path__'],
+            targetLabel: 'metrics_path',
+          }],
           metricRelabelings: [
             {
               sourceLabels: ['__name__'],
@@ -306,6 +326,11 @@ function(params) {
             serverName: 'kubernetes',
           },
           bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
+          relabelings: [{
+            action: 'replace',
+            sourceLabels: ['__metrics_path__'],
+            targetLabel: 'metrics_path',
+          }],
           metricRelabelings: relabelings + [
             {
               sourceLabels: ['__name__'],
@@ -344,6 +369,11 @@ function(params) {
             serverName: 'kubernetes',
           },
           bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
+          relabelings: [{
+            action: 'replace',
+            sourceLabels: ['__metrics_path__'],
+            targetLabel: 'metrics_path',
+          }],
           metricRelabelings: [
             {
               sourceLabels: ['__name__'],

@@ -94,18 +94,21 @@ func TestQueryPrometheus(t *testing.T) {
 			job:     "node-exporter",
 			expectN: 1,
 		}, {
+			// There are 2 apiserver endpoints (/metrics and /metrics/slis).
 			job:     "apiserver",
-			expectN: 1,
+			expectN: 2,
 		}, {
 			// There are 4 kubelet endpoints.
 			job:     "kubelet",
 			expectN: 4,
 		}, {
+			// There are 2 kube-scheduler endpoints (/metrics and /metrics/slis).
 			job:     "kube-scheduler",
-			expectN: 1,
+			expectN: 2,
 		}, {
+			// There are 2 kube-controller-manager endpoints (/metrics and /metrics/slis).
 			job:     "kube-controller-manager",
-			expectN: 1,
+			expectN: 2,
 		}, {
 			job:     "kube-state-metrics",
 			expectN: 1,
