@@ -27,6 +27,7 @@ local defaults = {
     },
   },
   kubeProxy:: false,
+  slisScrapeInterval:: '15s',
 };
 
 function(params) {
@@ -82,7 +83,7 @@ function(params) {
         },
         {
           port: 'https-metrics',
-          interval: '5s',
+          interval: k8s._config.slisScrapeInterval,
           scheme: 'https',
           path: '/metrics/slis',
           bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
@@ -196,7 +197,7 @@ function(params) {
           port: 'https-metrics',
           scheme: 'https',
           path: '/metrics/slis',
-          interval: '5s',
+          interval: k8s._config.slisScrapeInterval,
           honorLabels: true,
           tlsConfig: { insecureSkipVerify: true },
           bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
@@ -253,7 +254,7 @@ function(params) {
         },
         {
           port: 'https-metrics',
-          interval: '5s',
+          interval: k8s._config.slisScrapeInterval,
           scheme: 'https',
           path: '/metrics/slis',
           bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
@@ -336,7 +337,7 @@ function(params) {
         },
         {
           port: 'https',
-          interval: '5s',
+          interval: k8s._config.slisScrapeInterval,
           scheme: 'https',
           path: '/metrics/slis',
           tlsConfig: {
