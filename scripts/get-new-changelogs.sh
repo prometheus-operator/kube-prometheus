@@ -7,7 +7,9 @@ set -euo pipefail
 # committing any changes.
 get_updated_versions() {
   # Get only the newly updated versions from the versions file.
-  echo "$(git diff -U0 -- "${VERSION_FILE}" | grep '^[+]' | grep -Ev '^(--- a/|\+\+\+ b/)' | tr -d '",:+' | awk -F'"' '{print $1}')"
+  # --no-prefix makes the diff headers independent of the user's
+  # diff.mnemonicPrefix/diff.noprefix git configuration.
+  echo "$(git diff --no-prefix -U0 -- "${VERSION_FILE}" | grep '^[+]' | grep -Ev '^(--- |\+\+\+ )' | tr -d '",:+' | awk -F'"' '{print $1}')"
 }
 
 # Returns github changelog url based on a given repository url and tag.
@@ -61,8 +63,14 @@ get_changelog_urls() {
       pyrra)
         get_changelog_url "pyrra-dev/pyrra" "${version}"
         ;;
+      perses)
+        get_changelog_url "perses/perses" "${version}"
+        ;;
+      persesOperator)
+        get_changelog_url "perses/perses-operator" "${version}"
+        ;;
       *)
-        echo "Unknown component ${component} updated"
+        echo "Unknown component ${component} updated" >&2
         exit 1
         ;;
     esac
