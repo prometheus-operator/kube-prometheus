@@ -27,7 +27,7 @@ local defaults = {
     },
   },
   kubeProxy:: false,
-  slisScrapeInterval:: '15s',
+  slisScrapeInterval:: '5s',
 };
 
 function(params) {

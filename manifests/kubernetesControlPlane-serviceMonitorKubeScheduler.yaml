@@ -16,7 +16,7 @@ spec:
     tlsConfig:
       insecureSkipVerify: true
   - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
-    interval: 15s
+    interval: 5s
     metricRelabelings:
     - action: drop
       regex: process_start_time_seconds
