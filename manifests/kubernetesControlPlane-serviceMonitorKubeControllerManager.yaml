@@ -61,6 +61,13 @@ spec:
       - __name__
     path: /metrics/slis
     port: https-metrics
+    relabelings:
+    - action: replace
+      regex: (.+)
+      replacement: $1-slis
+      sourceLabels:
+      - job
+      targetLabel: job
     scheme: https
     tlsConfig:
       insecureSkipVerify: true
