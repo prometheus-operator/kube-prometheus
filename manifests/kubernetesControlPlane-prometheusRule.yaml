@@ -241,12 +241,12 @@ spec:
           !=
         kube_horizontalpodautoscaler_status_current_replicas{job="kube-state-metrics"})
           and
-        (kube_horizontalpodautoscaler_status_current_replicas{job="kube-state-metrics"}
-          >
+        (kube_horizontalpodautoscaler_status_desired_replicas{job="kube-state-metrics"}
+          >=
         kube_horizontalpodautoscaler_spec_min_replicas{job="kube-state-metrics"})
           and
-        (kube_horizontalpodautoscaler_status_current_replicas{job="kube-state-metrics"}
-          <
+        (kube_horizontalpodautoscaler_status_desired_replicas{job="kube-state-metrics"}
+          <=
         kube_horizontalpodautoscaler_spec_max_replicas{job="kube-state-metrics"})
           and
         changes(kube_horizontalpodautoscaler_status_current_replicas{job="kube-state-metrics"}[15m]) == 0
@@ -268,6 +268,11 @@ spec:
           kube_horizontalpodautoscaler_spec_max_replicas{job="kube-state-metrics"}
             !=
           kube_horizontalpodautoscaler_spec_min_replicas{job="kube-state-metrics"}
+        )
+        and on(namespace, horizontalpodautoscaler, cluster) (
+          kube_horizontalpodautoscaler_status_condition{condition="ScalingLimited", status="true", job="kube-state-metrics"}
+            ==
+          1
         )
       for: 15m
       labels:
@@ -750,7 +755,7 @@ spec:
       annotations:
         description: '{{ $labels.node }} on cluster {{ $labels.cluster }} has active Condition {{ $labels.condition }}. This is caused by resource usage exceeding eviction thresholds.'
         runbook_url: https://runbooks.prometheus-operator.dev/runbooks/kubernetes/kubenodepressure
-        summary: Node has as active Condition.
+        summary: Node has {{ $labels.condition }} as an active Condition.
       expr: |
         kube_node_status_condition{job="kube-state-metrics",condition=~"(MemoryPressure|DiskPressure|PIDPressure)",status="true"} == 1
         and on (cluster, node)
@@ -1065,12 +1070,12 @@ spec:
         verb: write
       record: apiserver_request:availability30d
     - expr: |
-        sum by (cluster,code,resource) (rate(apiserver_request_total{job="apiserver",verb=~"LIST|GET"}[5m]))
+        sum by (cluster, code, resource) (rate(apiserver_request_total{job="apiserver",verb=~"LIST|GET"}[5m]))
       labels:
         verb: read
       record: code_resource:apiserver_request_total:rate5m
     - expr: |
-        sum by (cluster,code,resource) (rate(apiserver_request_total{job="apiserver",verb=~"POST|PUT|PATCH|DELETE"}[5m]))
+        sum by (cluster, code, resource) (rate(apiserver_request_total{job="apiserver",verb=~"POST|PUT|PATCH|DELETE"}[5m]))
       labels:
         verb: write
       record: code_resource:apiserver_request_total:rate5m
