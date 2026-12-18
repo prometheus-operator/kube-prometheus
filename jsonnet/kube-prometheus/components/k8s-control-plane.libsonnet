@@ -87,6 +87,13 @@ function(params) {
           path: '/metrics/slis',
           bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           tlsConfig: { insecureSkipVerify: true },
+          relabelings: [{
+            action: 'replace',
+            sourceLabels: ['job'],
+            regex: '(.+)',
+            targetLabel: 'job',
+            replacement: '$1-slis',
+          }],
           metricRelabelings: [
             {
               sourceLabels: ['__name__'],
@@ -260,6 +267,13 @@ function(params) {
           tlsConfig: {
             insecureSkipVerify: true,
           },
+          relabelings: [{
+            action: 'replace',
+            sourceLabels: ['job'],
+            regex: '(.+)',
+            targetLabel: 'job',
+            replacement: '$1-slis',
+          }],
           metricRelabelings: [
             {
               sourceLabels: ['__name__'],
@@ -344,6 +358,13 @@ function(params) {
             serverName: 'kubernetes',
           },
           bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
+          relabelings: [{
+            action: 'replace',
+            sourceLabels: ['job'],
+            regex: '(.+)',
+            targetLabel: 'job',
+            replacement: '$1-slis',
+          }],
           metricRelabelings: [
             {
               sourceLabels: ['__name__'],

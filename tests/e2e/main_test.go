@@ -97,6 +97,9 @@ func TestQueryPrometheus(t *testing.T) {
 			job:     "apiserver",
 			expectN: 1,
 		}, {
+			job:     "apiserver-slis",
+			expectN: 1,
+		}, {
 			// There are 4 kubelet endpoints.
 			job:     "kubelet",
 			expectN: 4,
@@ -104,7 +107,13 @@ func TestQueryPrometheus(t *testing.T) {
 			job:     "kube-scheduler",
 			expectN: 1,
 		}, {
+			job:     "kube-scheduler-slis",
+			expectN: 1,
+		}, {
 			job:     "kube-controller-manager",
+			expectN: 1,
+		}, {
+			job:     "kube-controller-manager-slis",
 			expectN: 1,
 		}, {
 			job:     "kube-state-metrics",
