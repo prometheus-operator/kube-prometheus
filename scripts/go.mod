@@ -6,7 +6,7 @@ require (
 	github.com/brancz/gojsontoyaml v0.1.0
 	github.com/bwplotka/mdox v0.10.0
 	github.com/google/go-jsonnet v0.22.0
-	github.com/jsonnet-bundler/jsonnet-bundler v0.6.0
+	github.com/jsonnet-bundler/jsonnet-bundler v0.6.1
 	github.com/yannh/kubeconform v0.8.1-0.20260613115322-05632000e17d
 )
 
