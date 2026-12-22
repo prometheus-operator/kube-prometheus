@@ -156,6 +156,7 @@ function(params) {
     metadata: ne._metadata,
     spec: {
       jobLabel: 'app.kubernetes.io/name',
+      scrapeClass: 'authentication-with-bearer-token',
       selector: {
         matchLabels: ne._config.selectorLabels,
       },
@@ -163,7 +164,6 @@ function(params) {
         port: 'https',
         scheme: 'https',
         interval: '15s',
-        bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
         relabelings: [
           {
             action: 'replace',

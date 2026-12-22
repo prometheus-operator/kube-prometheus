@@ -312,7 +312,6 @@ function(params) {
     metadata: bb._metadata,
     spec: {
       endpoints: [{
-        bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
         interval: '30s',
         path: '/metrics',
         port: 'https',
@@ -321,6 +320,7 @@ function(params) {
           insecureSkipVerify: true,
         },
       }],
+      scrapeClass: 'authentication-with-bearer-token',
       selector: {
         matchLabels: bb._config.selectorLabels,
       },

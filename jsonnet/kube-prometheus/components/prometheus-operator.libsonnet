@@ -125,12 +125,12 @@ function(params)
 
     serviceMonitor+: {
       spec+: {
+        scrapeClass: 'authentication-with-bearer-token',
         endpoints: [
           {
             port: 'https',
             scheme: 'https',
             honorLabels: true,
-            bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
             tlsConfig: {
               insecureSkipVerify: true,
             },

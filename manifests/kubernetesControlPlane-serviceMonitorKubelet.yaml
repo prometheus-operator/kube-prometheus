@@ -9,8 +9,7 @@ metadata:
   namespace: monitoring
 spec:
   endpoints:
-  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
-    honorLabels: true
+  - honorLabels: true
     interval: 30s
     metricRelabelings:
     - action: drop
@@ -54,8 +53,7 @@ spec:
     scheme: https
     tlsConfig:
       insecureSkipVerify: true
-  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
-    honorLabels: true
+  - honorLabels: true
     honorTimestamps: false
     interval: 30s
     metricRelabelings:
@@ -84,8 +82,7 @@ spec:
     scheme: https
     tlsConfig:
       insecureSkipVerify: true
-  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
-    honorLabels: true
+  - honorLabels: true
     interval: 30s
     path: /metrics/probes
     port: https-metrics
@@ -97,8 +94,7 @@ spec:
     scheme: https
     tlsConfig:
       insecureSkipVerify: true
-  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
-    honorLabels: true
+  - honorLabels: true
     interval: 5s
     metricRelabelings:
     - action: drop
@@ -119,6 +115,7 @@ spec:
   namespaceSelector:
     matchNames:
     - kube-system
+  scrapeClass: authentication-with-bearer-token
   selector:
     matchLabels:
       app.kubernetes.io/name: kubelet

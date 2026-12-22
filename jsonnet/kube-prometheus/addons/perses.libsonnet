@@ -230,8 +230,8 @@
     operatorServiceMonitor: p.operator.serviceMonitor {
       spec+: {
         jobLabel: 'app.kubernetes.io/name',
+        scrapeClass: 'authentication-with-bearer-token',
         endpoints: [{
-          bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           path: '/metrics',
           port: 'https',
           scheme: 'https',

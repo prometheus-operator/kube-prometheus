@@ -327,6 +327,7 @@ function(params) {
     kind: 'ServiceMonitor',
     metadata: ms._metadata,
     spec: {
+      scrapeClass: 'authentication-with-bearer-token',
       selector: {
         matchLabels: ms._config.selectorLabels,
       },
@@ -337,7 +338,6 @@ function(params) {
         tlsConfig: {
           insecureSkipVerify: true,
         },
-        bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
       }],
     },
   },

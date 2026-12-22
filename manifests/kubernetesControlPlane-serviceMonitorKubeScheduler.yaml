@@ -9,14 +9,12 @@ metadata:
   namespace: monitoring
 spec:
   endpoints:
-  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
-    interval: 30s
+  - interval: 30s
     port: https-metrics
     scheme: https
     tlsConfig:
       insecureSkipVerify: true
-  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
-    interval: 5s
+  - interval: 5s
     metricRelabelings:
     - action: drop
       regex: process_start_time_seconds
@@ -38,6 +36,7 @@ spec:
   namespaceSelector:
     matchNames:
     - kube-system
+  scrapeClass: authentication-with-bearer-token
   selector:
     matchLabels:
       app.kubernetes.io/name: kube-scheduler

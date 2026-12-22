@@ -10,8 +10,7 @@ metadata:
   namespace: monitoring
 spec:
   endpoints:
-  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
-    interval: 30s
+  - interval: 30s
     metricRelabelings:
     - action: drop
       regex: (apiserver_client_certificate_.*|apiserver_envelope_.*|apiserver_flowcontrol_.*|apiserver_storage_.*|apiserver_webhooks_.*|workqueue_.*)
@@ -21,6 +20,7 @@ spec:
     scheme: https
     tlsConfig:
       insecureSkipVerify: true
+  scrapeClass: authentication-with-bearer-token
   selector:
     matchLabels:
       app.kubernetes.io/component: metrics-adapter

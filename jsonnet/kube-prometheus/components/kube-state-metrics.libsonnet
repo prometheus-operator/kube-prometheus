@@ -181,6 +181,7 @@ function(params) (import 'github.com/kubernetes/kube-state-metrics/jsonnet/kube-
       metadata: ksm._metadata,
       spec: {
         jobLabel: 'app.kubernetes.io/name',
+        scrapeClass: 'authentication-with-bearer-token',
         selector: {
           matchLabels: ksm._config.selectorLabels,
         },
@@ -191,7 +192,6 @@ function(params) (import 'github.com/kubernetes/kube-state-metrics/jsonnet/kube-
             interval: ksm._config.scrapeInterval,
             scrapeTimeout: ksm._config.scrapeTimeout,
             honorLabels: true,
-            bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
             relabelings: [
               {
                 regex: '(pod|service|endpoint|namespace)',
@@ -214,7 +214,6 @@ function(params) (import 'github.com/kubernetes/kube-state-metrics/jsonnet/kube-
             port: 'https-self',
             scheme: 'https',
             interval: ksm._config.scrapeInterval,
-            bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
             tlsConfig: {
               insecureSkipVerify: true,
             },
