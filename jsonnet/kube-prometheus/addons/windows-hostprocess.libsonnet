@@ -169,6 +169,14 @@ local windowsExporter = function(params) {
               sourceLabels: ['__meta_kubernetes_pod_node_name'],
               targetLabel: 'instance',
             },
+            // prometheus-adapter selects the CPU usage of nodes by this label.
+            {
+              action: 'replace',
+              regex: '(.*)',
+              replacement: '$1',
+              sourceLabels: ['__meta_kubernetes_pod_node_name'],
+              targetLabel: 'node',
+            },
           ],
         },
       ],

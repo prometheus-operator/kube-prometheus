@@ -45,7 +45,11 @@ data:
             node_memory_MemAvailable_bytes{job="node-exporter",<<.LabelMatchers>>}
           )
           or sum by (<<.GroupBy>>) (
-            windows_cs_physical_memory_bytes{job="windows-exporter",<<.LabelMatchers>>}
+            (
+              windows_memory_physical_total_bytes{job="windows-exporter",<<.LabelMatchers>>}
+              or
+              windows_os_visible_memory_bytes{job="windows-exporter",<<.LabelMatchers>>}
+            )
             -
             windows_memory_available_bytes{job="windows-exporter",<<.LabelMatchers>>}
           )

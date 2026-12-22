@@ -85,7 +85,11 @@ local defaults = {
             node_memory_MemAvailable_bytes{job="node-exporter",<<.LabelMatchers>>%(addtionalSelector)s}
           )
           or sum by (<<.GroupBy>>) (
-            windows_cs_physical_memory_bytes{job="windows-exporter",<<.LabelMatchers>>%(addtionalSelector)s}
+            (
+              windows_memory_physical_total_bytes{job="windows-exporter",<<.LabelMatchers>>%(addtionalSelector)s}
+              or
+              windows_os_visible_memory_bytes{job="windows-exporter",<<.LabelMatchers>>%(addtionalSelector)s}
+            )
             -
             windows_memory_available_bytes{job="windows-exporter",<<.LabelMatchers>>%(addtionalSelector)s}
           )
