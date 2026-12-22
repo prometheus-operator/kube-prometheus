@@ -113,6 +113,7 @@ Before deploying kube-prometheus in a production environment, read:
 2. [Customization examples](docs/customizations)
 3. [Accessing Graphical User Interfaces](docs/access-ui.md)
 4. [Troubleshooting kube-prometheus](docs/troubleshooting.md)
+5. [Network ports and communication](docs/network-ports-and-communication.md)
 
 ## Documentation
 
