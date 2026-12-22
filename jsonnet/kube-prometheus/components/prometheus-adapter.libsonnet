@@ -172,6 +172,7 @@ function(params) {
     kind: 'ServiceMonitor',
     metadata: pa._metadata,
     spec: {
+      scrapeClass: 'authentication-with-bearer-token',
       selector: {
         matchLabels: pa._config.selectorLabels,
       },
@@ -183,7 +184,6 @@ function(params) {
           tlsConfig: {
             insecureSkipVerify: true,
           },
-          bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           metricRelabelings: [
             {
               sourceLabels: ['__name__'],

@@ -78,7 +78,6 @@ function(params) {
           port: 'https-metrics',
           interval: '30s',
           scheme: 'https',
-          bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           tlsConfig: { insecureSkipVerify: true },
         },
         {
@@ -86,7 +85,6 @@ function(params) {
           interval: k8s._config.slisScrapeInterval,
           scheme: 'https',
           path: '/metrics/slis',
-          bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           tlsConfig: { insecureSkipVerify: true },
           relabelings: [{
             action: 'replace',
@@ -104,6 +102,7 @@ function(params) {
           ],
         },
       ],
+      scrapeClass: 'authentication-with-bearer-token',
       selector: {
         matchLabels: { 'app.kubernetes.io/name': 'kube-scheduler' },
       },
@@ -129,7 +128,6 @@ function(params) {
           interval: '30s',
           honorLabels: true,
           tlsConfig: { insecureSkipVerify: true },
-          bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           metricRelabelings: relabelings,
           relabelings: [{
             action: 'replace',
@@ -147,7 +145,6 @@ function(params) {
           tlsConfig: {
             insecureSkipVerify: true,
           },
-          bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           relabelings: [{
             action: 'replace',
             sourceLabels: ['__metrics_path__'],
@@ -193,7 +190,6 @@ function(params) {
           interval: '30s',
           honorLabels: true,
           tlsConfig: { insecureSkipVerify: true },
-          bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           relabelings: [{
             action: 'replace',
             sourceLabels: ['__metrics_path__'],
@@ -207,7 +203,6 @@ function(params) {
           interval: k8s._config.slisScrapeInterval,
           honorLabels: true,
           tlsConfig: { insecureSkipVerify: true },
-          bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           relabelings: [
             {
               action: 'replace',
@@ -224,6 +219,7 @@ function(params) {
           ],
         },
       ],
+      scrapeClass: 'authentication-with-bearer-token',
       selector: {
         matchLabels: { 'app.kubernetes.io/name': 'kubelet' },
       },
@@ -247,7 +243,6 @@ function(params) {
           port: 'https-metrics',
           interval: '30s',
           scheme: 'https',
-          bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           tlsConfig: {
             insecureSkipVerify: true,
           },
@@ -264,7 +259,6 @@ function(params) {
           interval: k8s._config.slisScrapeInterval,
           scheme: 'https',
           path: '/metrics/slis',
-          bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           tlsConfig: {
             insecureSkipVerify: true,
           },
@@ -284,6 +278,7 @@ function(params) {
           ],
         },
       ],
+      scrapeClass: 'authentication-with-bearer-token',
       selector: {
         matchLabels: { 'app.kubernetes.io/name': 'kube-controller-manager' },
       },
@@ -302,6 +297,7 @@ function(params) {
     },
     spec: {
       jobLabel: 'component',
+      scrapeClass: 'authentication-with-bearer-token',
       selector: {
         matchLabels: {
           component: 'apiserver',
@@ -320,7 +316,6 @@ function(params) {
             caFile: '/var/run/secrets/kubernetes.io/serviceaccount/ca.crt',
             serverName: 'kubernetes',
           },
-          bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           metricRelabelings: relabelings + [
             {
               sourceLabels: ['__name__'],
@@ -355,10 +350,8 @@ function(params) {
           scheme: 'https',
           path: '/metrics/slis',
           tlsConfig: {
-            caFile: '/var/run/secrets/kubernetes.io/serviceaccount/ca.crt',
             serverName: 'kubernetes',
           },
-          bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           relabelings: [{
             action: 'replace',
             sourceLabels: ['job'],
@@ -429,6 +422,7 @@ function(params) {
     },
     spec: {
       jobLabel: 'app.kubernetes.io/name',
+      scrapeClass: 'authentication-with-bearer-token',
       selector: {
         matchLabels: { 'k8s-app': 'kube-dns' },
       },
@@ -439,7 +433,6 @@ function(params) {
         {
           port: 'metrics',
           interval: '15s',
-          bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
           metricRelabelings: [
             // Drop deprecated metrics
             // TODO (pgough) - consolidate how we drop metrics across the project

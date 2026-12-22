@@ -353,6 +353,19 @@ function(params) {
       probeNamespaceSelector: {},
       ruleNamespaceSelector: {},
       ruleSelector: p._config.ruleSelector,
+      scrapeClasses: [
+        // bearer-token-auth uses the service account token to authenticate to the scraped target.
+        // It also configures the Kubernetes API Certificate Authority.
+        {
+          name: 'authentication-with-bearer-token',
+          authorization: {
+            credentialsFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
+          },
+          tlsConfig: {
+            caFile: '/var/run/secrets/kubernetes.io/serviceaccount/ca.crt',
+          },
+        },
+      ],
       scrapeConfigSelector: {},
       scrapeConfigNamespaceSelector: {},
       serviceMonitorSelector: {},

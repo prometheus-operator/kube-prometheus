@@ -10,12 +10,12 @@ metadata:
   namespace: monitoring
 spec:
   endpoints:
-  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
-    honorLabels: true
+  - honorLabels: true
     port: https
     scheme: https
     tlsConfig:
       insecureSkipVerify: true
+  scrapeClass: authentication-with-bearer-token
   selector:
     matchLabels:
       app.kubernetes.io/component: controller

@@ -38,6 +38,12 @@ spec:
       memory: 400Mi
   ruleNamespaceSelector: {}
   ruleSelector: {}
+  scrapeClasses:
+  - authorization:
+      credentialsFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+    name: authentication-with-bearer-token
+    tlsConfig:
+      caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
   scrapeConfigNamespaceSelector: {}
   scrapeConfigSelector: {}
   securityContext:

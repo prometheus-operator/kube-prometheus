@@ -9,8 +9,7 @@ metadata:
   namespace: monitoring
 spec:
   endpoints:
-  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
-    interval: 15s
+  - interval: 15s
     metricRelabelings:
     - action: drop
       regex: coredns_cache_misses_total
@@ -21,6 +20,7 @@ spec:
   namespaceSelector:
     matchNames:
     - kube-system
+  scrapeClass: authentication-with-bearer-token
   selector:
     matchLabels:
       k8s-app: kube-dns

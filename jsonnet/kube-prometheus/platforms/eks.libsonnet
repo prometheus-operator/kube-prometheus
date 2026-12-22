@@ -5,7 +5,6 @@
       spec+: {
         endpoints: [
           {
-            bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
             interval: '15s',
             targetPort: 9153,
           },

@@ -10,8 +10,7 @@ metadata:
   namespace: monitoring
 spec:
   endpoints:
-  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
-    honorLabels: true
+  - honorLabels: true
     interval: 30s
     metricRelabelings:
     - action: drop
@@ -26,13 +25,13 @@ spec:
     scrapeTimeout: 30s
     tlsConfig:
       insecureSkipVerify: true
-  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
-    interval: 30s
+  - interval: 30s
     port: https-self
     scheme: https
     tlsConfig:
       insecureSkipVerify: true
   jobLabel: app.kubernetes.io/name
+  scrapeClass: authentication-with-bearer-token
   selector:
     matchLabels:
       app.kubernetes.io/component: exporter

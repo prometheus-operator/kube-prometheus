@@ -8,7 +8,6 @@
               port: 'http-metrics',
               scheme: 'http',
               interval: '30s',
-              bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
               relabelings: [
                 { sourceLabels: ['__metrics_path__'], targetLabel: 'metrics_path' },
               ],
@@ -19,7 +18,6 @@
               path: '/metrics/cadvisor',
               interval: '30s',
               honorLabels: true,
-              bearerTokenFile: '/var/run/secrets/kubernetes.io/serviceaccount/token',
               relabelings: [
                 { sourceLabels: ['__metrics_path__'], targetLabel: 'metrics_path' },
               ],
