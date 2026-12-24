@@ -33,7 +33,7 @@ local manifests =
   [kp.kubernetesControlPlane[name] for name in std.objectFields(kp.kubernetesControlPlane)] +
   [kp.nodeExporter[name] for name in std.objectFields(kp.nodeExporter)] +
   [kp.prometheus[name] for name in std.objectFields(kp.prometheus)] +
-  [kp.prometheusAdapter[name] for name in std.objectFields(kp.prometheusAdapter)];
+  [kp.metricsServer[name] for name in std.objectFields(kp.metricsServer)];
 
 local argoAnnotations(manifest) =
   manifest {

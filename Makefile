@@ -77,9 +77,6 @@ generate: manifests ## Generate Kubernetes manifests from jsonnet
 manifests: examples/kustomize.jsonnet $(GOJSONTOYAML_BIN) vendor ## Build manifests from examples/kustomize.jsonnet
 	./build.sh $<
 
-manifests-metrics-server: examples/metrics-server.jsonnet $(GOJSONTOYAML_BIN) vendor ## Build manifests from examples/metrics-server.jsonnet
-	./build.sh $<
-
 manifests-perses: examples/perses.jsonnet $(GOJSONTOYAML_BIN) vendor ## Build manifests from examples/perses.jsonnet
 	./build.sh $<
 
@@ -141,10 +138,6 @@ test: $(JB_BIN) ## Run jsonnet unit tests
 .PHONY: test-e2e
 test-e2e: ## Run end-to-end tests
 	go test -timeout 55m -v ./tests/e2e -count=1
-
-.PHONY: test-e2e-metrics-server
-test-e2e-metrics-server: ## Run metrics-server end-to-end tests
-	RESOURCE_METRICS_API=metrics-server go test -mod=mod -timeout 55m -v ./tests/e2e -count=1 -run TestMetricsServerDeployment
 
 .PHONY: test-e2e-perses
 test-e2e-perses: ## Run perses addon end-to-end tests

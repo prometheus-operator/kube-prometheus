@@ -125,6 +125,8 @@ jobs:
           kubectl create -f manifests/setup
           until kubectl get servicemonitors --all-namespaces ; do date; sleep 1; echo ""; done
           kubectl create -f manifests/
+      - name: Configure metrics-server for kind
+        run: ./tests/e2e/kind/configure-metrics-server.sh
       - name: Wait for kube-prometheus stack to finish bootstrapping
         run: kubectl wait --for=condition=Ready pods --all -n monitoring --timeout=300s
       - name: Check resources in all namespaces
@@ -134,53 +136,6 @@ jobs:
         run: |
           export KUBECONFIG="${HOME}/.kube/config"
           make test-e2e
-      - name: Dump cluster diagnostics
-        if: failure()
-        run: ./scripts/kubectl-debug-cluster.sh all
-
-  e2e-tests-metrics-server:
-    name: E2E tests (metrics-server)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - name: Import environment variables from file
-        run: cat ".github/env" >> "$GITHUB_ENV"
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
-        with:
-          go-version: ${{ env.golang-version }}
-      - name: Build metrics-server manifests
-        run: make manifests-metrics-server
-      - name: Start kind cluster
-        uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
-        with:
-          version: ${{ env.kind-version }}
-          node_image: ${{ env.kind-image-metrics-server }}
-          wait: 300s
-          config: tests/e2e/kind/config.yml
-          cluster_name: e2e
-      - name: Wait for cluster to finish bootstrapping
-        run: kubectl wait --for=condition=Ready pods --all --all-namespaces --timeout=300s
-      - name: Create kube-prometheus stack with metrics-server
-        run: |
-          kubectl create -f manifests/setup
-          until kubectl get servicemonitors --all-namespaces ; do date; sleep 1; echo ""; done
-          kubectl create -f manifests/
-          # Scale to 1 replica since the CI kind cluster is single-node and metrics-server
-          # defaults to 2 replicas with hard pod anti-affinity.
-          kubectl scale deployment metrics-server -n monitoring --replicas=1
-      - name: Wait for kube-prometheus stack to finish bootstrapping
-        run: kubectl wait --for=condition=Ready pods --all -n monitoring --timeout=300s
-      - name: Check resources in all namespaces
-        if: always()
-        run: |
-          kubectl get nodes -o wide
-          kubectl get services,endpoints,pods,prometheus,alertmanager --all-namespaces
-      - name: Run metrics-server e2e tests
-        run: |
-          export KUBECONFIG="${HOME}/.kube/config"
-          make test-e2e-metrics-server
       - name: Dump cluster diagnostics
         if: failure()
         run: ./scripts/kubectl-debug-cluster.sh all
@@ -218,6 +173,8 @@ jobs:
           kubectl wait --for condition=Established --all CustomResourceDefinition --timeout=300s
           until kubectl get servicemonitors --all-namespaces ; do date; sleep 1; echo ""; done
           kubectl create -f manifests/
+      - name: Configure metrics-server for kind
+        run: ./tests/e2e/kind/configure-metrics-server.sh
       - name: Wait for kube-prometheus stack to finish bootstrapping
         run: kubectl wait --for=condition=Ready pods --all -n monitoring --timeout=300s
       - name: Check resources in all namespaces
@@ -239,13 +196,12 @@ jobs:
     if: always()
     needs:
       - e2e-tests
-      - e2e-tests-metrics-server
       - e2e-tests-perses
     runs-on: ubuntu-latest
     steps:
       - name: Mark the job as a success
-        if: needs.e2e-tests.result == 'success' && needs.e2e-tests-metrics-server.result == 'success' && needs.e2e-tests-perses.result == 'success'
+        if: needs.e2e-tests.result == 'success' && needs.e2e-tests-perses.result == 'success'
         run: exit 0
       - name: Mark the job as a failure
-        if: needs.e2e-tests.result != 'success' || needs.e2e-tests-metrics-server.result != 'success' || needs.e2e-tests-perses.result != 'success'
+        if: needs.e2e-tests.result != 'success' || needs.e2e-tests-perses.result != 'success'
         run: exit 1

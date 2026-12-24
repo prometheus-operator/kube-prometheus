@@ -233,7 +233,7 @@ local restrictedPodSecurityPolicy = {
     },
   },
 
-  prometheusAdapter+: {
+  metricsServer+: if $.values.common.resourceMetricsAPI == 'metrics-server' then {
     clusterRole+: {
       rules+: [{
         apiGroups: ['policy'],
@@ -242,7 +242,7 @@ local restrictedPodSecurityPolicy = {
         resourceNames: [restrictedPodSecurityPolicy.metadata.name],
       }],
     },
-  },
+  } else {},
 
   prometheusOperator+: {
     clusterRole+: {

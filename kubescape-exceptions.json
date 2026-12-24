@@ -31,7 +31,7 @@
         "designatorType": "Attributes",
         "attributes": {
           "kind": "Deployment",
-          "name": "prometheus-adapter"
+          "name": "metrics-server"
         }
       },
       {

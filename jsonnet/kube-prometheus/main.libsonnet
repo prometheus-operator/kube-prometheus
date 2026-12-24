@@ -6,13 +6,10 @@ local kubeStateMetrics = import './components/kube-state-metrics.libsonnet';
 local metricsServer = import './components/metrics-server.libsonnet';
 local customMixin = import './components/mixin/custom.libsonnet';
 local nodeExporter = import './components/node-exporter.libsonnet';
-local prometheusAdapter = import './components/prometheus-adapter.libsonnet';
 local prometheusOperator = import './components/prometheus-operator.libsonnet';
 local prometheus = import './components/prometheus.libsonnet';
 
 local platformPatch = import './platforms/platforms.libsonnet';
-
-local utils = import './lib/utils.libsonnet';
 
 {
   // using `values` as this is similar to helm
@@ -20,8 +17,10 @@ local utils = import './lib/utils.libsonnet';
     common: {
       namespace: 'default',
       platform: null,
-      // Resource metrics API implementation. Either 'prometheus-adapter' (default) or 'metrics-server'.
-      resourceMetricsAPI:: 'prometheus-adapter',
+      // Resource metrics API implementation. Either 'metrics-server' (default) or 'none'.
+      // Use 'none' when the cluster already provides the resource metrics API
+      // (e.g. managed Kubernetes services or an existing metrics-server installation).
+      resourceMetricsAPI:: 'metrics-server',
       ruleLabels: {
         role: 'alert-rules',
         prometheus: $.values.prometheus.name,
@@ -35,7 +34,6 @@ local utils = import './lib/utils.libsonnet';
         nodeExporter: error 'must provide version',
         prometheus: error 'must provide version',
         metricsServer: error 'must provide version',
-        prometheusAdapter: error 'must provide version',
         prometheusOperator: error 'must provide version',
         kubeRbacProxy: error 'must provide version',
         configmapReload: error 'must provide version',
@@ -48,7 +46,6 @@ local utils = import './lib/utils.libsonnet';
         nodeExporter: 'quay.io/prometheus/node-exporter:v' + $.values.common.versions.nodeExporter,
         prometheus: 'quay.io/prometheus/prometheus:v' + $.values.common.versions.prometheus,
         metricsServer: 'registry.k8s.io/metrics-server/metrics-server:v' + $.values.common.versions.metricsServer,
-        prometheusAdapter: 'registry.k8s.io/prometheus-adapter/prometheus-adapter:v' + $.values.common.versions.prometheusAdapter,
         prometheusOperator: 'quay.io/prometheus-operator/prometheus-operator:v' + $.values.common.versions.prometheusOperator,
         prometheusOperatorReloader: 'quay.io/prometheus-operator/prometheus-config-reloader:v' + $.values.common.versions.prometheusOperator,
         kubeRbacProxy: 'quay.io/brancz/kube-rbac-proxy:v' + $.values.common.versions.kubeRbacProxy,
@@ -116,16 +113,6 @@ local utils = import './lib/utils.libsonnet';
       version: $.values.common.versions.metricsServer,
       image: $.values.common.images.metricsServer,
     },
-    prometheusAdapter: {
-      namespace: $.values.common.namespace,
-      version: $.values.common.versions.prometheusAdapter,
-      image: $.values.common.images.prometheusAdapter,
-      prometheusURL: 'http://prometheus-' + $.values.prometheus.name + '.' + $.values.prometheus.namespace + '.svc:9090/',
-      rangeIntervals+: {
-        kubelet: utils.rangeInterval($.kubernetesControlPlane.serviceMonitorKubelet.spec.endpoints[0].interval),
-        nodeExporter: utils.rangeInterval($.nodeExporter.serviceMonitor.spec.endpoints[0].interval),
-      },
-    },
     prometheusOperator: {
       namespace: $.values.common.namespace,
       version: $.values.common.versions.prometheusOperator,
@@ -153,11 +140,12 @@ local utils = import './lib/utils.libsonnet';
   metricsServer:
     if $.values.common.resourceMetricsAPI == 'metrics-server' then
       metricsServer($.values.metricsServer)
-    else {},
-  prometheusAdapter:
-    if $.values.common.resourceMetricsAPI == 'prometheus-adapter' then
-      prometheusAdapter($.values.prometheusAdapter)
-    else {},
+    else if $.values.common.resourceMetricsAPI == 'none' then
+      {}
+    else if $.values.common.resourceMetricsAPI == 'prometheus-adapter' then
+      error 'prometheus-adapter has been removed from kube-prometheus, use "metrics-server" (default) or "none" for values.common.resourceMetricsAPI. KEDA is the suggested replacement for the custom and external metrics APIs.'
+    else
+      error 'unsupported values.common.resourceMetricsAPI %s, must be "metrics-server" or "none"' % std.toString($.values.common.resourceMetricsAPI),
   prometheusOperator: prometheusOperator($.values.prometheusOperator),
   kubernetesControlPlane: kubernetesControlPlane($.values.kubernetesControlPlane),
   kubePrometheus: customMixin($.values.kubePrometheus) + {

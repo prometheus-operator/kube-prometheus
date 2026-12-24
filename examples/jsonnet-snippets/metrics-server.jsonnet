@@ -1,10 +1,8 @@
 (import 'kube-prometheus/main.libsonnet') +
 {
   values+:: {
-    common+: {
-      resourceMetricsAPI:: 'metrics-server',
-    },
     metricsServer+: {
+      // Required for clusters without kubelet serving certificates (e.g. kind, minikube).
       kubeletInsecureTLS:: true,
     },
   },

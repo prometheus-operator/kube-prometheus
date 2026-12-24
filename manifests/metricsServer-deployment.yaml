@@ -2,68 +2,76 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    app.kubernetes.io/component: metrics-adapter
-    app.kubernetes.io/name: prometheus-adapter
+    app.kubernetes.io/component: metrics-server
+    app.kubernetes.io/name: metrics-server
     app.kubernetes.io/part-of: kube-prometheus
-    app.kubernetes.io/version: 0.12.0
-  name: prometheus-adapter
+    app.kubernetes.io/version: 0.9.1
+  name: metrics-server
   namespace: monitoring
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app.kubernetes.io/component: metrics-adapter
-      app.kubernetes.io/name: prometheus-adapter
+      app.kubernetes.io/component: metrics-server
+      app.kubernetes.io/name: metrics-server
       app.kubernetes.io/part-of: kube-prometheus
   strategy:
     rollingUpdate:
-      maxSurge: 1
       maxUnavailable: 1
   template:
     metadata:
-      annotations:
-        checksum.config/md5: 3b1ebf7df0232d1675896f67b66373db
       labels:
-        app.kubernetes.io/component: metrics-adapter
-        app.kubernetes.io/name: prometheus-adapter
+        app.kubernetes.io/component: metrics-server
+        app.kubernetes.io/name: metrics-server
         app.kubernetes.io/part-of: kube-prometheus
-        app.kubernetes.io/version: 0.12.0
+        app.kubernetes.io/version: 0.9.1
     spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/component: metrics-server
+                app.kubernetes.io/name: metrics-server
+                app.kubernetes.io/part-of: kube-prometheus
+            namespaces:
+            - monitoring
+            topologyKey: kubernetes.io/hostname
       automountServiceAccountToken: true
       containers:
       - args:
-        - --cert-dir=/var/run/serving-cert
-        - --config=/etc/adapter/config.yaml
-        - --metrics-relist-interval=1m
-        - --prometheus-url=http://prometheus-k8s.monitoring.svc:9090/
-        - --secure-port=6443
+        - --cert-dir=/tmp
+        - --secure-port=10250
+        - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname
+        - --kubelet-use-node-status-port
+        - --metric-resolution=15s
         - --tls-cipher-suites=TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA,TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA,TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA,TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA,TLS_RSA_WITH_AES_128_GCM_SHA256,TLS_RSA_WITH_AES_256_GCM_SHA384,TLS_RSA_WITH_AES_128_CBC_SHA,TLS_RSA_WITH_AES_256_CBC_SHA
-        image: registry.k8s.io/prometheus-adapter/prometheus-adapter:v0.12.0
+        image: registry.k8s.io/metrics-server/metrics-server:v0.9.1
+        imagePullPolicy: IfNotPresent
         livenessProbe:
-          failureThreshold: 5
+          failureThreshold: 3
           httpGet:
             path: /livez
             port: https
             scheme: HTTPS
-          periodSeconds: 5
-        name: prometheus-adapter
+          periodSeconds: 10
+        name: metrics-server
         ports:
-        - containerPort: 6443
+        - containerPort: 10250
           name: https
+          protocol: TCP
         readinessProbe:
-          failureThreshold: 5
+          failureThreshold: 6
           httpGet:
             path: /readyz
             port: https
             scheme: HTTPS
-          periodSeconds: 5
+          initialDelaySeconds: 20
+          periodSeconds: 20
         resources:
-          limits:
-            cpu: 250m
-            memory: 180Mi
           requests:
-            cpu: 102m
-            memory: 180Mi
+            cpu: 100m
+            memory: 200Mi
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
@@ -71,33 +79,16 @@ spec:
             - ALL
           readOnlyRootFilesystem: true
           runAsNonRoot: true
+          runAsUser: 1000
           seccompProfile:
             type: RuntimeDefault
-        startupProbe:
-          failureThreshold: 18
-          httpGet:
-            path: /livez
-            port: https
-            scheme: HTTPS
-          periodSeconds: 10
         volumeMounts:
         - mountPath: /tmp
-          name: tmpfs
-          readOnly: false
-        - mountPath: /var/run/serving-cert
-          name: volume-serving-cert
-          readOnly: false
-        - mountPath: /etc/adapter
-          name: config
-          readOnly: false
+          name: tmp-dir
       nodeSelector:
         kubernetes.io/os: linux
-      serviceAccountName: prometheus-adapter
+      priorityClassName: system-cluster-critical
+      serviceAccountName: metrics-server
       volumes:
       - emptyDir: {}
-        name: tmpfs
-      - emptyDir: {}
-        name: volume-serving-cert
-      - configMap:
-          name: adapter-config
-        name: config
+        name: tmp-dir

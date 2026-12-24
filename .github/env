@@ -1,4 +1,3 @@
 kind-version=v0.33.0
-kind-image-metrics-server=kindest/node:v1.37.0
 kind-image-perses=kindest/node:v1.37.0
 golang-version=1.27

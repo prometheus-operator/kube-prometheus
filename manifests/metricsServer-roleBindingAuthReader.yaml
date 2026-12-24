@@ -2,11 +2,11 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   labels:
-    app.kubernetes.io/component: metrics-adapter
-    app.kubernetes.io/name: prometheus-adapter
+    app.kubernetes.io/component: metrics-server
+    app.kubernetes.io/name: metrics-server
     app.kubernetes.io/part-of: kube-prometheus
-    app.kubernetes.io/version: 0.12.0
-  name: resource-metrics-auth-reader
+    app.kubernetes.io/version: 0.9.1
+  name: metrics-server-auth-reader
   namespace: kube-system
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -14,5 +14,5 @@ roleRef:
   name: extension-apiserver-authentication-reader
 subjects:
 - kind: ServiceAccount
-  name: prometheus-adapter
+  name: metrics-server
   namespace: monitoring
