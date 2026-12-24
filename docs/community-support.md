@@ -50,13 +50,13 @@ For questions, use the [community forums](https://discuss.kubernetes.io/) and th
 
 For bugs, use the GitHub [issue tracker](https://github.com/kubernetes/kubernetes/issues/new/choose).
 
-## Prometheus adapter
+## metrics-server
 
-For documentation, check the project's [README](https://github.com/DirectXMan12/k8s-prometheus-adapter/blob/master/README.md).
+For documentation, check the project's [README](https://github.com/kubernetes-sigs/metrics-server/blob/master/README.md).
 
 For questions, use the #sig-instrumentation channel on the [Kubernetes Slack](https://slack.k8s.io/).
 
-For bugs, use the GitHub [issue tracker](https://github.com/DirectXMan12/k8s-prometheus-adapter/issues/new).
+For bugs, use the GitHub [issue tracker](https://github.com/kubernetes-sigs/metrics-server/issues/new/choose).
 
 ## Grafana
 

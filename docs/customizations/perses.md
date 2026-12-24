@@ -12,7 +12,7 @@ description: Replace Grafana with Perses for Kubernetes cluster dashboards using
 ---
 
 > [!NOTE]
-> Perses is currently integrated as an addon. Once the integration is mature, it may be promoted to a built-in toggle (similar to the `metrics-server` / `prometheus-adapter` switch).
+> Perses is currently integrated as an addon. Once the integration is mature, it may be promoted to a built-in toggle (similar to the `resourceMetricsAPI` switch).
 
 [Perses](https://perses.dev) is a CNCF Sandbox observability visualization platform. The `perses` addon deploys Perses and Kubernetes observability dashboards from [community-mixins](https://github.com/perses/community-mixins) via the [perses-operator](https://github.com/perses/perses-operator). In jsonnet, Grafana is omitted by setting `grafana: {}` (see [`examples/perses.jsonnet`](../../examples/perses.jsonnet)). On an existing cluster, `kubectl apply` does not delete Grafana — remove it explicitly after you are ready (see [Remove Grafana](#remove-grafana-optional)).
 
@@ -241,7 +241,7 @@ Enable these via `dashboardComponents` (see [Select dashboard packages](#select-
 | `thanos`            | 6 Thanos component dashboards | Prometheus Thanos sidecar (when enabled)        |
 | `etcd`              | `etcd-overview`               | `static-etcd` addon or external etcd monitoring |
 
-These kube-prometheus components have **no Perses dashboard in community-mixins yet**: `kube-state-metrics`, `prometheus-operator`, `prometheus-adapter`, and `metrics-server`.
+These kube-prometheus components have **no Perses dashboard in community-mixins yet**: `kube-state-metrics`, `prometheus-operator`, and `metrics-server`.
 
 Authoritative configuration is in [`perses.libsonnet`](../../jsonnet/kube-prometheus/addons/perses.libsonnet). Run `make manifests-perses` after addon or mixin updates.
 

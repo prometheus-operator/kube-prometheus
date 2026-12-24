@@ -11,7 +11,7 @@ While we aim for best practices in terms of security by default, due to the natu
 * Host Network is set to `true`, since node-exporter requires direct access to the host network to gather statistics.
 * `automountServiceAccountToken` is set to `true` on Pod level as kube-rbac-proxy sidecar requires connection to kubernetes API server.
 
-#### prometheus-adapter
+#### metrics-server
 * `automountServiceAccountToken` is set to `true` on Pod level as application requires connection to kubernetes API server.
 
 #### blackbox-exporter

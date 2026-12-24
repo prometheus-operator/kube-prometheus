@@ -50,20 +50,20 @@ By default, kubeadm will configure kube-proxy to listen on 127.0.0.1 for metrics
 
 ## Conflict with an existing metrics-server
 
-kube-prometheus deploys the [Prometheus Adapter](https://github.com/kubernetes-sigs/prometheus-adapter), which serves the Kubernetes resource metrics API by registering the `v1beta1.metrics.k8s.io` APIService. A cluster can only have one provider of that APIService, so if a `metrics-server` is already installed the two conflict.
+kube-prometheus deploys [metrics-server](https://github.com/kubernetes-sigs/metrics-server), which serves the Kubernetes resource metrics API by registering the `v1beta1.metrics.k8s.io` APIService. A cluster can only have one provider of that APIService, so if another `metrics-server` (or any other resource metrics API provider) is already installed the two conflict.
 
 Installing kube-prometheus on top of an existing `metrics-server` typically fails with:
 
 ```
-Error from server (AlreadyExists): error when creating "manifests/prometheus-adapter-apiService.yaml": apiservices.apiregistration.k8s.io "v1beta1.metrics.k8s.io" already exists
+Error from server (AlreadyExists): error when creating "manifests/metricsServer-apiService.yaml": apiservices.apiregistration.k8s.io "v1beta1.metrics.k8s.io" already exists
 ```
 
 and uninstalling kube-prometheus afterwards can delete the shared `v1beta1.metrics.k8s.io` APIService, breaking `kubectl top` and Horizontal Pod Autoscalers that relied on the existing metrics-server.
 
 Because both provide the same resource metrics API, only one can be active. You have two options:
 
-1. **Remove the existing metrics-server** and use prometheus-adapter (the default).
-2. **Switch kube-prometheus to use metrics-server** instead of prometheus-adapter by setting `values.common.resourceMetricsAPI:: 'metrics-server'`. See [Using metrics-server instead of prometheus-adapter](customizations/metrics-server.md) for details.
+1. **Remove the existing metrics-server** and use the one deployed by kube-prometheus (the default).
+2. **Keep the existing metrics-server** and disable the kube-prometheus one by setting `values.common.resourceMetricsAPI:: 'none'`. See [Resource metrics API](customizations/metrics-server.md) for details.
 
 To remove an existing metrics-server installed with Helm:
 

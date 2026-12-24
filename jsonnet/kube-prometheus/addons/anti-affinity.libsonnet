@@ -12,10 +12,6 @@
       podAntiAffinity: 'soft',
       podAntiAffinityTopologyKey: 'kubernetes.io/hostname',
     },
-    prometheusAdapter+: {
-      podAntiAffinity: 'soft',
-      podAntiAffinityTopologyKey: 'kubernetes.io/hostname',
-    },
     metricsServer+: {
       podAntiAffinity: 'soft',
       podAntiAffinityTopologyKey: 'kubernetes.io/hostname',
@@ -79,22 +75,6 @@
               $.values.blackboxExporter.namespace,
               $.values.blackboxExporter.podAntiAffinity,
               $.values.blackboxExporter.podAntiAffinityTopologyKey,
-            ),
-        },
-      },
-    },
-  },
-
-  prometheusAdapter+: {
-    deployment+: {
-      spec+: {
-        template+: {
-          spec+:
-            $.antiaffinity(
-              $.prometheusAdapter._config.selectorLabels,
-              $.values.prometheusAdapter.namespace,
-              $.values.prometheusAdapter.podAntiAffinity,
-              $.values.prometheusAdapter.podAntiAffinityTopologyKey,
             ),
         },
       },

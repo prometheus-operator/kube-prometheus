@@ -17,7 +17,7 @@ The content of this project is written in [jsonnet](http://jsonnet.org/). This p
 * Highly available [Alertmanager](https://github.com/prometheus/alertmanager)
 * [Prometheus node-exporter](https://github.com/prometheus/node_exporter)
 * [Prometheus blackbox-exporter](https://github.com/prometheus/blackbox_exporter)
-* [Prometheus Adapter for Kubernetes Metrics APIs](https://github.com/kubernetes-sigs/prometheus-adapter)
+* [metrics-server](https://github.com/kubernetes-sigs/metrics-server) for the Kubernetes resource metrics API
 * [kube-state-metrics](https://github.com/kubernetes/kube-state-metrics)
 * [Grafana](https://grafana.com/)
 
@@ -37,9 +37,10 @@ This means the kubelet configuration must contain these flags:
 * `--authorization-mode=Webhook` This flag enables, that the kubelet will perform an RBAC request with the API to determine, whether the requesting entity (Prometheus in this case) is allowed to access a resource, in specific for this project the `/metrics` endpoint. This can also be enabled by setting the kubelet configuration value `authorization.mode` to `Webhook`.
 
 This stack provides [resource metrics](https://github.com/kubernetes/metrics#resource-metrics-api) by deploying
-the [Prometheus Adapter](https://github.com/kubernetes-sigs/prometheus-adapter).
-This adapter is an Extension API Server and Kubernetes needs to be have this feature enabled, otherwise the adapter has
-no effect, but is still deployed.
+[metrics-server](https://github.com/kubernetes-sigs/metrics-server).
+metrics-server is an Extension API Server and Kubernetes needs to have the API aggregation layer enabled, otherwise
+metrics-server has no effect, but is still deployed. It can be disabled when the cluster already provides the resource
+metrics API (see [Resource metrics API](docs/customizations/metrics-server.md)).
 
 ## Compatibility
 
@@ -96,14 +97,14 @@ To try out this stack, start [minikube](https://github.com/kubernetes/minikube) 
 minikube delete && minikube start --container-runtime=containerd --kubernetes-version=v1.33.1 --memory=6g --bootstrapper=kubeadm --extra-config=kubelet.authentication-token-webhook=true --extra-config=kubelet.authorization-mode=Webhook --extra-config=scheduler.bind-address=0.0.0.0 --extra-config=controller-manager.bind-address=0.0.0.0
 ```
 
-The kube-prometheus stack includes a resource metrics API server (prometheus-adapter by default), so the metrics-server addon is not necessary. Ensure the metrics-server addon is disabled on minikube:
+The kube-prometheus stack deploys its own metrics-server, so the minikube metrics-server addon is not necessary and would conflict with it. Ensure the metrics-server addon is disabled on minikube:
 
 ```shell
 minikube addons disable metrics-server
 ```
 
 > [!NOTE]
-> If you prefer to use the lightweight upstream metrics-server instead of prometheus-adapter, see [Using metrics-server instead of prometheus-adapter](docs/customizations/metrics-server.md).
+> minikube kubelets use self-signed serving certificates and minikube usually runs a single node. See [Resource metrics API](docs/customizations/metrics-server.md) to configure `kubeletInsecureTLS` and the number of replicas.
 
 ## Getting started
 

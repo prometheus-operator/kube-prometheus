@@ -36,12 +36,6 @@
       },
     },
 
-    prometheusAdapter+: {
-      resources+: {
-        limits: {},
-      },
-    },
-
     metricsServer+: {
       resources+: {
         limits: {},

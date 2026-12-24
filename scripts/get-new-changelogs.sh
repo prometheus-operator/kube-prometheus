@@ -48,9 +48,6 @@ get_changelog_urls() {
       metricsServer)
         get_changelog_url "kubernetes-sigs/metrics-server" "${version}"
         ;;
-      prometheusAdapter)
-        get_changelog_url "kubernetes-sigs/prometheus-adapter" "${version}"
-        ;;
       prometheusOperator)
         get_changelog_url "prometheus-operator/prometheus-operator" "${version}"
         ;;

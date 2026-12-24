@@ -13,10 +13,6 @@
     networkPolicy:: {},
   },
 
-  prometheusAdapter+: {
-    networkPolicy:: {},
-  },
-
   metricsServer+: {
     networkPolicy:: {},
   },

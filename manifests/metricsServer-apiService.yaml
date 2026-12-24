@@ -2,17 +2,18 @@ apiVersion: apiregistration.k8s.io/v1
 kind: APIService
 metadata:
   labels:
-    app.kubernetes.io/component: metrics-adapter
-    app.kubernetes.io/name: prometheus-adapter
+    app.kubernetes.io/component: metrics-server
+    app.kubernetes.io/name: metrics-server
     app.kubernetes.io/part-of: kube-prometheus
-    app.kubernetes.io/version: 0.12.0
+    app.kubernetes.io/version: 0.9.1
   name: v1beta1.metrics.k8s.io
 spec:
   group: metrics.k8s.io
   groupPriorityMinimum: 100
   insecureSkipTLSVerify: true
   service:
-    name: prometheus-adapter
+    name: metrics-server
     namespace: monitoring
+    port: 443
   version: v1beta1
   versionPriority: 100

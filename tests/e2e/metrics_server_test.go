@@ -17,7 +17,6 @@ package e2e
 import (
 	"context"
 	"fmt"
-	"os"
 	"testing"
 	"time"
 
@@ -25,10 +24,6 @@ import (
 )
 
 func TestMetricsServerDeployment(t *testing.T) {
-	if os.Getenv("RESOURCE_METRICS_API") != "metrics-server" {
-		t.Skip("RESOURCE_METRICS_API != metrics-server, skipping metrics-server tests")
-	}
-
 	kClient := promClient.kubeClient
 
 	t.Run("deployment is ready", func(t *testing.T) {
