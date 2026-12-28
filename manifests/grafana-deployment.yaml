@@ -5,7 +5,7 @@ metadata:
     app.kubernetes.io/component: grafana
     app.kubernetes.io/name: grafana
     app.kubernetes.io/part-of: kube-prometheus
-    app.kubernetes.io/version: 13.4.0
+    app.kubernetes.io/version: 13.4.1
   name: grafana
   namespace: monitoring
 spec:
@@ -18,19 +18,19 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/grafana-config: f0e71b2a3c628fe7810132d1da393f30
-        checksum/grafana-dashboardproviders: 592d5b5521e51242e24fc736e7f17c3b
-        checksum/grafana-datasources: f22088ca163f935e57e61b189a0af3c1
+        checksum/grafana-config: f81e271a1e052215eab52b9a3ee4e304
+        checksum/grafana-dashboardproviders: 274951bf28b90c158899d88632c7b336
+        checksum/grafana-datasources: d35a8d2750a38da03eb6b58c83786cb8
       labels:
         app.kubernetes.io/component: grafana
         app.kubernetes.io/name: grafana
         app.kubernetes.io/part-of: kube-prometheus
-        app.kubernetes.io/version: 13.4.0
+        app.kubernetes.io/version: 13.4.1
     spec:
       automountServiceAccountToken: false
       containers:
       - env: []
-        image: grafana/grafana:13.4.0
+        image: grafana/grafana:13.4.1
         name: grafana
         ports:
         - containerPort: 3000

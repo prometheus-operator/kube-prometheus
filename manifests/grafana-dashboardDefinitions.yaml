@@ -430,7 +430,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-alertmanager-overview
     namespace: monitoring
 - apiVersion: v1
@@ -1378,7 +1378,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-apiserver
     namespace: monitoring
 - apiVersion: v1
@@ -1534,7 +1534,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down",
-                                              "url": "/d/8b7a8b326d7a6f1f04244066368c67af?${datasource:queryparam}&var-cluster=${cluster}&var-namespace=${__data.fields.Namespace}"
+                                              "url": "/d/8b7a8b326d7a6f1f04244066368c67af?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${__data.fields.Namespace:percentencode}"
                                           }
                                       ]
                                   }
@@ -2258,7 +2258,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-cluster-total
     namespace: monitoring
 - apiVersion: v1
@@ -2928,7 +2928,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-controller-manager
     namespace: monitoring
 - apiVersion: v1
@@ -3547,7 +3547,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-grafana-overview
     namespace: monitoring
 - apiVersion: v1
@@ -3859,7 +3859,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/85a562078cdf77779eaa1add43ccec1e?${datasource:queryparam}&var-cluster=$cluster&var-namespace=${__data.fields.Namespace}"
+                                              "url": "/d/85a562078cdf77779eaa1add43ccec1e?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${__data.fields.Namespace:percentencode}"
                                           }
                                       ]
                                   }
@@ -4111,7 +4111,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/85a562078cdf77779eaa1add43ccec1e?${datasource:queryparam}&var-cluster=$cluster&var-namespace=${__data.fields.Namespace}"
+                                              "url": "/d/85a562078cdf77779eaa1add43ccec1e?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${__data.fields.Namespace:percentencode}"
                                           }
                                       ]
                                   }
@@ -4288,7 +4288,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/85a562078cdf77779eaa1add43ccec1e?${datasource:queryparam}&var-cluster=$cluster&var-namespace=${__data.fields.Namespace}"
+                                              "url": "/d/85a562078cdf77779eaa1add43ccec1e?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${__data.fields.Namespace:percentencode}"
                                           }
                                       ]
                                   }
@@ -4962,7 +4962,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/85a562078cdf77779eaa1add43ccec1e?${datasource:queryparam}&var-cluster=$cluster&var-namespace=${__data.fields.Namespace}"
+                                              "url": "/d/85a562078cdf77779eaa1add43ccec1e?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${__data.fields.Namespace:percentencode}"
                                           }
                                       ]
                                   }
@@ -5200,7 +5200,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-k8s-resources-cluster
     namespace: monitoring
 - apiVersion: v1
@@ -5507,7 +5507,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down",
-                                              "url": "/d/efa86fd1d0c121a26444b636a3f509a8?${datasource:queryparam}&var-cluster=${__data.fields.Cluster}"
+                                              "url": "/d/efa86fd1d0c121a26444b636a3f509a8?${datasource:queryparam}&var-cluster=${__data.fields.Cluster:percentencode}"
                                           }
                                       ]
                                   }
@@ -5695,7 +5695,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down",
-                                              "url": "/d/efa86fd1d0c121a26444b636a3f509a8?${datasource:queryparam}&var-cluster=${__data.fields.Cluster}"
+                                              "url": "/d/efa86fd1d0c121a26444b636a3f509a8?${datasource:queryparam}&var-cluster=${__data.fields.Cluster:percentencode}"
                                           }
                                       ]
                                   }
@@ -5907,7 +5907,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-k8s-resources-multicluster
     namespace: monitoring
 - apiVersion: v1
@@ -6217,7 +6217,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-pod=${__data.fields.Pod}"
+                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-pod=${__data.fields.Pod:percentencode}"
                                           }
                                       ]
                                   }
@@ -6478,7 +6478,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-pod=${__data.fields.Pod}"
+                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-pod=${__data.fields.Pod:percentencode}"
                                           }
                                       ]
                                   }
@@ -6668,7 +6668,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-pod=${__data.fields.Pod}"
+                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-pod=${__data.fields.Pod:percentencode}"
                                           }
                                       ]
                                   }
@@ -7240,7 +7240,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-pod=${__data.fields.Pod}"
+                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-pod=${__data.fields.Pod:percentencode}"
                                           }
                                       ]
                                   }
@@ -7491,7 +7491,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-k8s-resources-namespace
     namespace: monitoring
 - apiVersion: v1
@@ -7696,7 +7696,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-pod=${__data.fields.Pod}"
+                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-pod=${__data.fields.Pod:percentencode}"
                                           }
                                       ]
                                   }
@@ -8133,7 +8133,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-pod=${__data.fields.Pod}"
+                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-pod=${__data.fields.Pod:percentencode}"
                                           }
                                       ]
                                   }
@@ -8516,7 +8516,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-k8s-resources-node
     namespace: monitoring
 - apiVersion: v1
@@ -9043,7 +9043,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-k8s-resources-nodes-overview
     namespace: monitoring
 - apiVersion: v1
@@ -9239,7 +9239,7 @@ items:
                   },
                   "gridPos": {
                       "h": 7,
-                      "w": 24,
+                      "w": 12,
                       "x": 0,
                       "y": 7
                   },
@@ -9281,6 +9281,58 @@ items:
                   "fieldConfig": {
                       "defaults": {
                           "custom": {
+                              "axisSoftMin": 0,
+                              "fillOpacity": 10,
+                              "showPoints": "never",
+                              "spanNulls": true
+                          },
+                          "unit": "short"
+                      }
+                  },
+                  "gridPos": {
+                      "h": 7,
+                      "w": 12,
+                      "x": 12,
+                      "y": 7
+                  },
+                  "id": 3,
+                  "interval": "$interval",
+                  "options": {
+                      "legend": {
+                          "asTable": true,
+                          "calcs": [
+                              "lastNotNull"
+                          ],
+                          "displayMode": "table",
+                          "placement": "right",
+                          "showLegend": true
+                      },
+                      "tooltip": {
+                          "mode": "single"
+                      }
+                  },
+                  "pluginVersion": "v13.0.0",
+                  "targets": [
+                      {
+                          "datasource": {
+                              "type": "prometheus",
+                              "uid": "${datasource}"
+                          },
+                          "expr": "sum(max by (cluster, namespace, pod, container)(container_threads{job=\"kubelet\", metrics_path=\"/metrics/cadvisor\", cluster=\"$cluster\", namespace=\"$namespace\", pod=\"$pod\", container!=\"\"})) by (container)",
+                          "legendFormat": "__auto"
+                      }
+                  ],
+                  "title": "Threads",
+                  "type": "timeseries"
+              },
+              {
+                  "datasource": {
+                      "type": "datasource",
+                      "uid": "-- Mixed --"
+                  },
+                  "fieldConfig": {
+                      "defaults": {
+                          "custom": {
                               "fillOpacity": 10,
                               "showPoints": "never",
                               "spanNulls": true
@@ -9294,7 +9346,7 @@ items:
                       "x": 0,
                       "y": 14
                   },
-                  "id": 3,
+                  "id": 4,
                   "interval": "$interval",
                   "options": {
                       "legend": {
@@ -9353,7 +9405,7 @@ items:
                       "x": 0,
                       "y": 21
                   },
-                  "id": 4,
+                  "id": 5,
                   "interval": "$interval",
                   "options": {
                       "legend": {
@@ -9412,7 +9464,7 @@ items:
                       "x": 0,
                       "y": 28
                   },
-                  "id": 5,
+                  "id": 6,
                   "interval": "$interval",
                   "options": {
                       "legend": {
@@ -9477,7 +9529,7 @@ items:
                       "x": 0,
                       "y": 35
                   },
-                  "id": 6,
+                  "id": 7,
                   "pluginVersion": "v13.0.0",
                   "targets": [
                       {
@@ -9645,7 +9697,7 @@ items:
                       "x": 0,
                       "y": 42
                   },
-                  "id": 7,
+                  "id": 8,
                   "interval": "$interval",
                   "options": {
                       "legend": {
@@ -9721,7 +9773,7 @@ items:
                       "x": 0,
                       "y": 49
                   },
-                  "id": 8,
+                  "id": 9,
                   "pluginVersion": "v13.0.0",
                   "targets": [
                       {
@@ -9876,7 +9928,7 @@ items:
                       "x": 0,
                       "y": 56
                   },
-                  "id": 9,
+                  "id": 10,
                   "interval": "$interval",
                   "options": {
                       "legend": {
@@ -9927,7 +9979,7 @@ items:
                       "x": 12,
                       "y": 56
                   },
-                  "id": 10,
+                  "id": 11,
                   "interval": "$interval",
                   "options": {
                       "legend": {
@@ -9978,7 +10030,7 @@ items:
                       "x": 0,
                       "y": 63
                   },
-                  "id": 11,
+                  "id": 12,
                   "interval": "$interval",
                   "options": {
                       "legend": {
@@ -10029,7 +10081,7 @@ items:
                       "x": 12,
                       "y": 63
                   },
-                  "id": 12,
+                  "id": 13,
                   "interval": "$interval",
                   "options": {
                       "legend": {
@@ -10080,7 +10132,7 @@ items:
                       "x": 0,
                       "y": 70
                   },
-                  "id": 13,
+                  "id": 14,
                   "interval": "$interval",
                   "options": {
                       "legend": {
@@ -10131,7 +10183,7 @@ items:
                       "x": 12,
                       "y": 70
                   },
-                  "id": 14,
+                  "id": 15,
                   "interval": "$interval",
                   "options": {
                       "legend": {
@@ -10182,7 +10234,7 @@ items:
                       "x": 0,
                       "y": 77
                   },
-                  "id": 15,
+                  "id": 16,
                   "interval": "$interval",
                   "options": {
                       "legend": {
@@ -10241,7 +10293,7 @@ items:
                       "x": 12,
                       "y": 77
                   },
-                  "id": 16,
+                  "id": 17,
                   "interval": "$interval",
                   "options": {
                       "legend": {
@@ -10300,7 +10352,7 @@ items:
                       "x": 0,
                       "y": 84
                   },
-                  "id": 17,
+                  "id": 18,
                   "interval": "$interval",
                   "options": {
                       "legend": {
@@ -10351,7 +10403,7 @@ items:
                       "x": 12,
                       "y": 84
                   },
-                  "id": 18,
+                  "id": 19,
                   "interval": "$interval",
                   "options": {
                       "legend": {
@@ -10420,7 +10472,7 @@ items:
                       "x": 0,
                       "y": 91
                   },
-                  "id": 19,
+                  "id": 20,
                   "pluginVersion": "v13.0.0",
                   "targets": [
                       {
@@ -10671,7 +10723,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-k8s-resources-pod
     namespace: monitoring
 - apiVersion: v1
@@ -10983,7 +11035,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/490b402361724ab1d4c45666c1fa9b6f?${datasource:queryparam}&var-cluster=$cluster&var-namespace=${__data.fields.Namespace}"
+                                              "url": "/d/490b402361724ab1d4c45666c1fa9b6f?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${__data.fields.Namespace:percentencode}"
                                           }
                                       ]
                                   }
@@ -11212,7 +11264,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/490b402361724ab1d4c45666c1fa9b6f?${datasource:queryparam}&var-cluster=$cluster&var-namespace=${__data.fields.Namespace}"
+                                              "url": "/d/490b402361724ab1d4c45666c1fa9b6f?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${__data.fields.Namespace:percentencode}"
                                           }
                                       ]
                                   }
@@ -11437,7 +11489,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-k8s-resources-windows-cluster
     namespace: monitoring
 - apiVersion: v1
@@ -11539,7 +11591,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/40597a704a610e936dc6ed374a7ce023?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-pod=${__data.fields.Pod}"
+                                              "url": "/d/40597a704a610e936dc6ed374a7ce023?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-pod=${__data.fields.Pod:percentencode}"
                                           }
                                       ]
                                   }
@@ -11732,7 +11784,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/40597a704a610e936dc6ed374a7ce023?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-pod=${__data.fields.Pod}"
+                                              "url": "/d/40597a704a610e936dc6ed374a7ce023?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-pod=${__data.fields.Pod:percentencode}"
                                           }
                                       ]
                                   }
@@ -11970,7 +12022,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-k8s-resources-windows-namespace
     namespace: monitoring
 - apiVersion: v1
@@ -12072,7 +12124,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/490b402361724ab1d4c45666c1fa9b6f?${datasource:queryparam}&var-cluster=$cluster&var-namespace=${__data.fields.Namespace}"
+                                              "url": "/d/490b402361724ab1d4c45666c1fa9b6f?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${__data.fields.Namespace:percentencode}"
                                           }
                                       ]
                                   }
@@ -12558,7 +12610,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-k8s-resources-windows-pod
     namespace: monitoring
 - apiVersion: v1
@@ -12660,7 +12712,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-pod=${__data.fields.Pod}"
+                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-pod=${__data.fields.Pod:percentencode}"
                                           }
                                       ]
                                   }
@@ -12853,7 +12905,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-pod=${__data.fields.Pod}"
+                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-pod=${__data.fields.Pod:percentencode}"
                                           }
                                       ]
                                   }
@@ -13004,7 +13056,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to pods",
-                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-pod=${__data.fields.Pod}"
+                                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-pod=${__data.fields.Pod:percentencode}"
                                           }
                                       ]
                                   }
@@ -13691,7 +13743,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-k8s-resources-workload
     namespace: monitoring
 - apiVersion: v1
@@ -13861,7 +13913,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to workloads",
-                                              "url": "/d/a164a7f0339f99e89cea5cb47e9be617?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-type=${__data.fields.Type}&var-workload=${__data.fields.Workload}"
+                                              "url": "/d/a164a7f0339f99e89cea5cb47e9be617?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-type=${__data.fields.Type:percentencode}&var-workload=${__data.fields.Workload:percentencode}"
                                           }
                                       ]
                                   }
@@ -14159,7 +14211,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to workloads",
-                                              "url": "/d/a164a7f0339f99e89cea5cb47e9be617?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-type=${__data.fields.Type}&var-workload=${__data.fields.Workload}"
+                                              "url": "/d/a164a7f0339f99e89cea5cb47e9be617?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-type=${__data.fields.Type:percentencode}&var-workload=${__data.fields.Workload:percentencode}"
                                           }
                                       ]
                                   }
@@ -14347,7 +14399,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down to workloads",
-                                              "url": "/d/a164a7f0339f99e89cea5cb47e9be617?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-type=${__data.fields.Type}&var-workload=${__data.fields.Workload}"
+                                              "url": "/d/a164a7f0339f99e89cea5cb47e9be617?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-type=${__data.fields.Type:percentencode}&var-workload=${__data.fields.Workload:percentencode}"
                                           }
                                       ]
                                   }
@@ -15020,7 +15072,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-k8s-resources-workloads-namespace
     namespace: monitoring
 - apiVersion: v1
@@ -15515,7 +15567,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-k8s-windows-cluster-rsrc-use
     namespace: monitoring
 - apiVersion: v1
@@ -16221,7 +16273,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-k8s-windows-node-rsrc-use
     namespace: monitoring
 - apiVersion: v1
@@ -17540,7 +17592,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-kubelet
     namespace: monitoring
 - apiVersion: v1
@@ -17712,7 +17764,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down",
-                                              "url": "/d/7a18067ce943a40ae25454675c19ff5c?${datasource:queryparam}&var-cluster=${cluster}&var-namespace=${namespace}&var-pod=${__data.fields.Pod}"
+                                              "url": "/d/7a18067ce943a40ae25454675c19ff5c?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-pod=${__data.fields.Pod:percentencode}"
                                           }
                                       ]
                                   }
@@ -18246,7 +18298,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-namespace-by-pod
     namespace: monitoring
 - apiVersion: v1
@@ -18390,7 +18442,7 @@ items:
                                       "value": [
                                           {
                                               "title": "Drill down",
-                                              "url": "/d/728bf77cc1166d2f3133bf25846876cc?${datasource:queryparam}&var-cluster=${cluster}&var-namespace=${namespace}&var-type=${__data.fields.Type}&var-workload=${__data.fields.Workload}"
+                                              "url": "/d/728bf77cc1166d2f3133bf25846876cc?${datasource:queryparam}&var-cluster=${cluster:percentencode}&var-namespace=${namespace:percentencode}&var-type=${__data.fields.Type:percentencode}&var-workload=${__data.fields.Workload:percentencode}"
                                           }
                                       ]
                                   }
@@ -19110,7 +19162,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-namespace-by-workload
     namespace: monitoring
 - apiVersion: v1
@@ -19704,7 +19756,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-node-cluster-rsrc-use
     namespace: monitoring
 - apiVersion: v1
@@ -20309,7 +20361,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-node-rsrc-use
     namespace: monitoring
 - apiVersion: v1
@@ -21034,7 +21086,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-nodes-aix
     namespace: monitoring
 - apiVersion: v1
@@ -21783,7 +21835,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-nodes-darwin
     namespace: monitoring
 - apiVersion: v1
@@ -22524,7 +22576,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-nodes
     namespace: monitoring
 - apiVersion: v1
@@ -22912,7 +22964,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-persistentvolumesusage
     namespace: monitoring
 - apiVersion: v1
@@ -23473,7 +23525,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-pod-total
     namespace: monitoring
 - apiVersion: v1
@@ -24362,7 +24414,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-prometheus-remote-write
     namespace: monitoring
 - apiVersion: v1
@@ -25202,7 +25254,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-prometheus
     namespace: monitoring
 - apiVersion: v1
@@ -25923,7 +25975,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-proxy
     namespace: monitoring
 - apiVersion: v1
@@ -26590,7 +26642,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-scheduler
     namespace: monitoring
 - apiVersion: v1
@@ -27242,7 +27294,7 @@ items:
       app.kubernetes.io/component: grafana
       app.kubernetes.io/name: grafana
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 13.4.0
+      app.kubernetes.io/version: 13.4.1
     name: grafana-dashboard-workload-total
     namespace: monitoring
 kind: ConfigMapList

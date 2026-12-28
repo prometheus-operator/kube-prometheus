@@ -18,7 +18,7 @@
           "subdir": "contrib/mixin"
         }
       },
-      "version": "14eeb37c0bb9a9f3654cac850f600b0b4f185248",
+      "version": "f85a0b355cd1fc7a80dd6bc58e0ecde7e41262c1",
       "sum": "rTwjFnNGi+KZtNPive1pPRQRAtyyzmSTUZa6ln7msYs="
     },
     {
@@ -28,7 +28,7 @@
           "subdir": "grafana-mixin"
         }
       },
-      "version": "dc0e38f4171bd7bfd453c7ec313897cac993d951",
+      "version": "da87e6a93ef2818084ac67b35de86e4a80220b43",
       "sum": "sRjOJwJhhkCDmMQls7clo/csVix/b47W+Wc3YCzn64Y="
     },
     {
@@ -78,7 +78,7 @@
           "subdir": "grafana-builder"
         }
       },
-      "version": "84c64a7195f7f9ea617dd2dd8dd98efed816fd08",
+      "version": "35339732aa75b490aadccd62eaa1fdcdffad31f7",
       "sum": "FqEJAICz9T90PMJLW8i4HXazyWQPNzi68A8UauXa7GQ="
     },
     {
@@ -88,7 +88,7 @@
           "subdir": "mixin-utils"
         }
       },
-      "version": "84c64a7195f7f9ea617dd2dd8dd98efed816fd08",
+      "version": "35339732aa75b490aadccd62eaa1fdcdffad31f7",
       "sum": "pdZBifAdc1FjwhKRZIpSF/Hi2C9P9nsExGJxgxNHGRk="
     },
     {
@@ -118,8 +118,8 @@
           "subdir": ""
         }
       },
-      "version": "b2bd53ed5af09bb8b79cb62210407aa3574cc64d",
-      "sum": "/faBsc0Wb8OWNmLQcgZDSTKS337m2XpSypupNSKuSdQ="
+      "version": "1fa0a469b5a48bc15832020af3adfde6c42f8b77",
+      "sum": "kdNWw157A0Iq4BetEUsFciGaXgNIsPbqUnwavVjpAa4="
     },
     {
       "source": {
@@ -128,8 +128,8 @@
           "subdir": "jsonnet/kube-state-metrics"
         }
       },
-      "version": "4bd2e6e98281fe2b9601e76bd94601a46a303469",
-      "sum": "prJpwiSCAnAUqkx1O9gErBVine9fyaLYrFkEDP781Rs="
+      "version": "496549ae8e6f5f88aad3ce44747872cbac40aa4a",
+      "sum": "tOYUnkpTyQhyVonzWvZH2ChIlJ05JxA21s1nE+dN6uA="
     },
     {
       "source": {
@@ -138,7 +138,7 @@
           "subdir": "jsonnet/kube-state-metrics-mixin"
         }
       },
-      "version": "4bd2e6e98281fe2b9601e76bd94601a46a303469",
+      "version": "496549ae8e6f5f88aad3ce44747872cbac40aa4a",
       "sum": "qclI7LwucTjBef3PkGBkKxF0mfZPbHnn4rlNWKGtR4c="
     },
     {
@@ -148,7 +148,7 @@
           "subdir": "jsonnet"
         }
       },
-      "version": "6a1228f22963c763d5f59c902869260804afb6f3",
+      "version": "b9cc334017225d1752e0153539703539d92b3487",
       "sum": "ifkErE0+w5icCxKlH8CvmAcqAUTqlVaUbOlHB0t6wVk=",
       "name": "community-mixins"
     },
@@ -159,7 +159,7 @@
           "subdir": "jsonnet"
         }
       },
-      "version": "280b8a3ac04b7a853f60150a7667937207945bc2",
+      "version": "631ba0d6c1b9076c345932fffc5f124789d0adeb",
       "sum": "AgdZqlnLA0lrZlTNKklYp3Lvbs1da0Vv9tD58JabRfU=",
       "name": "perses-operator"
     },
@@ -170,7 +170,7 @@
           "subdir": "jsonnet/mixin"
         }
       },
-      "version": "98f33b1a9c4971054e4793baa35f0a2dd0aee425",
+      "version": "aa02745ec36d9cfa6c36fc6571ce00bcf1d58bfc",
       "sum": "e+s8sz/+S+xs0HZf5mqHtcxfNls3ZUhVtIHSnbmM65I=",
       "name": "prometheus-operator-mixin"
     },
@@ -181,8 +181,8 @@
           "subdir": "jsonnet/prometheus-operator"
         }
       },
-      "version": "98f33b1a9c4971054e4793baa35f0a2dd0aee425",
-      "sum": "oDQKvhsoqEBjRuGHT10mV06H2Lj92kxQTJLayPJkGgM="
+      "version": "aa02745ec36d9cfa6c36fc6571ce00bcf1d58bfc",
+      "sum": "MGg9YTvOFyh25daFC+vfzo3dVDjfcvLG7yeIdcQ+J48="
     },
     {
       "source": {
@@ -191,7 +191,7 @@
           "subdir": "doc/alertmanager-mixin"
         }
       },
-      "version": "e8a62d4ce977e215a7a27d989b0d8fa1fdc7d4b3",
+      "version": "448acfea2e7a9ac15e4b2d678a7e5e6e552e1700",
       "sum": "o32h8TU4m/7wC06xsZpq4lqA/xxSko10UjzPtzVAauU=",
       "name": "alertmanager"
     },
@@ -202,7 +202,7 @@
           "subdir": "docs/node-mixin"
         }
       },
-      "version": "0b4b4ee317fed34119e466527d079127c030b82c",
+      "version": "c6e43ff0230c20abfd84f2b5d92adb8eea4b5c88",
       "sum": "PGx1okd1Ny4U+Ma3AV0haZWvXnX8eJBN4+BsQInWUo4="
     },
     {
@@ -212,7 +212,7 @@
           "subdir": "documentation/prometheus-mixin"
         }
       },
-      "version": "3f4ab19dcb8f31604fe033901467b527f905d789",
+      "version": "af9983c9b63dba93ac6ae78f1bc2b806bce8aec5",
       "sum": "bMocZc/Zny3UED/wBSuyitcBLD8bKsrTGyuLHH5gDbw=",
       "name": "prometheus"
     },
@@ -223,7 +223,7 @@
           "subdir": "jsonnet/controller-gen"
         }
       },
-      "version": "b2ae7c01500b40878c8502eb8e1a8e636388fb89",
+      "version": "f180ea1409927ab20da9c8259a51f145e25abab2",
       "sum": "Shum46kcwa5MiHTZ79ngE8o3dpcWgkE5hjofZ+9Ow1w=",
       "name": "pyrra"
     },
@@ -234,7 +234,7 @@
           "subdir": "mixin"
         }
       },
-      "version": "cfad1d1752465ed9fbe831d963806494c49baece",
+      "version": "2c2b49a5196d3e24c321acca47dd8d0826b8920c",
       "sum": "ieCD4eMgGbOlrI8GmckGPHBGQDcLasE1rULYq56W/bs=",
       "name": "thanos-mixin"
     },
